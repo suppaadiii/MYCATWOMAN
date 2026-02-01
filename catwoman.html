@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gotham's Greatest Love Story</title>
+    <style>
+        /* CSS Styles will be embedded here */
+        :root {
+            --batman-yellow: #FFD700;
+            --batman-black: #0A0A0A;
+            --catwoman-purple: #9B30FF;
+            --romantic-red: #FF1493;
+            --matrix-green: #00FF41;
+        }
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Arial', sans-serif;
+            background: #000;
+            color: white;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+        
+        /* All other CSS styles from the previous version */
+        .cinematic-opening {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background: #000;
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .bat-icon {
+            font-size: 150px;
+            color: var(--batman-yellow);
+            animation: pulse 2s infinite;
+            margin-bottom: 40px;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); text-shadow: 0 0 20px var(--batman-yellow); }
+            50% { transform: scale(1.1); text-shadow: 0 0 40px var(--batman-yellow); }
+            100% { transform: scale(1); text-shadow: 0 0 20px var(--batman-yellow); }
+        }
+        
+        .movie-title {
+            font-size: 4rem;
+            background: linear-gradient(45deg, var(--batman-yellow), var(--romantic-red));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin: 20px 0;
+            text-align: center;
+        }
+        
+        .tagline {
+            font-size: 1.5rem;
+            color: #aaa;
+            text-align: center;
+            max-width: 600px;
+            margin: 20px;
+            font-style: italic;
+        }
+        
+        .begin-btn {
+            padding: 15px 40px;
+            background: transparent;
+            border: 3px solid var(--romantic-red);
+            color: var(--romantic-red);
+            font-size: 1.2rem;
+            cursor: pointer;
+            margin-top: 40px;
+            transition: all 0.3s;
+        }
+        
+        .begin-btn:hover {
+            background: var(--romantic-red);
+            color: #000;
+            box-shadow: 0 0 30px var(--romantic-red);
+        }
+        
+        .main-experience { display: none; }
+        
+        .scene {
+            min-height: 100vh;
+            padding: 80px 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+        
+        .scene-title {
+            font-size: 3rem;
+            color: var(--batman-yellow);
+            margin-bottom: 30px;
+        }
+        
+        .scene-text {
+            font-size: 1.3rem;
+            max-width: 800px;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+        
+        .terminal {
+            background: #000;
+            border: 2px solid var(--matrix-green);
+            padding: 20px;
+            width: 90%;
+            max-width: 800px;
+            height: 300px;
+            overflow-y: auto;
+            margin: 30px 0;
+            font-family: monospace;
+            color: var(--matrix-green);
+            text-align: left;
+        }
+        
+        .heart-scanner {
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, var(--romantic-red) 0%, transparent 70%);
+            border-radius: 50%;
+            margin: 40px auto;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            animation: heartbeat 1.5s infinite;
+            position: relative;
+        }
+        
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        
+        .heart-rate {
+            font-size: 2.5rem;
+            color: white;
+            font-weight: bold;
+        }
+        
+        .memory-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            max-width: 800px;
+            margin: 40px 0;
+        }
+        
+        .memory-card {
+            background: rgba(255,255,255,0.1);
+            padding: 20px;
+            border-radius: 10px;
+            transition: transform 0.3s;
+        }
+        
+        .memory-card:hover {
+            transform: translateY(-10px);
+            background: rgba(255,255,255,0.2);
+        }
+        
+        .final-question {
+            font-size: 4rem;
+            color: var(--romantic-red);
+            margin: 40px 0;
+            animation: glow 2s infinite alternate;
+        }
+        
+        @keyframes glow {
+            from { text-shadow: 0 0 10px var(--romantic-red); }
+            to { text-shadow: 0 0 30px var(--romantic-red); }
+        }
+        
+        .choice-buttons {
+            display: flex;
+            gap: 40px;
+            margin: 40px 0;
+        }
+        
+        .choice-btn {
+            padding: 20px 50px;
+            font-size: 1.5rem;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .yes-btn {
+            background: linear-gradient(45deg, #006400, #00FF00);
+            color: white;
+        }
+        
+        .no-btn {
+            background: linear-gradient(45deg, #8B0000, #FF0000);
+            color: white;
+        }
+        
+        .finale {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+        
+        .legend-title {
+            font-size: 4rem;
+            color: var(--batman-yellow);
+            margin-bottom: 40px;
+        }
+        
+        .duo-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 50px;
+            margin: 40px 0;
+            flex-wrap: wrap;
+        }
+        
+        .character {
+            padding: 30px;
+            border-radius: 20px;
+            width: 250px;
+        }
+        
+        .batman {
+            background: linear-gradient(45deg, #000, #333);
+            border: 3px solid var(--batman-yellow);
+        }
+        
+        .catwoman {
+            background: linear-gradient(45deg, #4B0082, #9B30FF);
+            border: 3px solid var(--romantic-red);
+        }
+        
+        .character-icon {
+            font-size: 4rem;
+            margin-bottom: 20px;
+        }
+        
+        @media (max-width: 768px) {
+            .movie-title { font-size: 2.5rem; }
+            .scene-title { font-size: 2rem; }
+            .final-question { font-size: 2.5rem; }
+            .memory-grid { grid-template-columns: 1fr; }
+            .choice-buttons { flex-direction: column; }
+            .duo-container { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Cinematic Opening -->
+    <div id="cinematicOpening" class="cinematic-opening">
+        <div class="bat-icon">🦇</div>
+        <h1 class="movie-title">GOTHAM HEARTS</h1>
+        <p class="tagline">"In a city of shadows, even the darkest knight searches for light"</p>
+        <button id="beginBtn" class="begin-btn">BEGIN THE JOURNEY →</button>
+    </div>
+    
+    <!-- Main Experience -->
+    <div id="mainExperience" class="main-experience">
+        <!-- Scene 1: Introduction -->
+        <div id="scene1" class="scene" style="background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.8)), url('https://images.unsplash.com/photo-1531259683007-016a7b628fc3?q=80&w=1000'); background-size: cover;">
+            <h1 class="scene-title">THE NIGHT BEGINS</h1>
+            <p class="scene-text">For years, I've watched over Gotham alone. Every shadow, every rooftop, every crime. But tonight is different.</p>
+            <p class="scene-text">Tonight, I'm not looking for criminals. I'm searching for something much more important.</p>
+            <button class="begin-btn" onclick="nextScene(2)">CONTINUE →</button>
+        </div>
+        
+        <!-- Scene 2: Batcomputer Analysis -->
+        <div id="scene2" class="scene" style="display: none; background: #000;">
+            <h1 class="scene-title">BATCOMPUTER ANALYSIS</h1>
+            <div class="terminal" id="terminal">
+                > Initializing romantic protocol...<br>
+                > Scanning compatibility database...<br>
+                > Subject identified...<br>
+                > Analysis in progress...
+            </div>
+            <button class="begin-btn" onclick="nextScene(3)">RUN HEART SCAN →</button>
+        </div>
+        
+        <!-- Scene 3: Heart Scanner -->
+        <div id="scene3" class="scene" style="display: none; background: linear-gradient(45deg, #000, #330033);">
+            <h1 class="scene-title">HEART RHYTHM ANALYSIS</h1>
+            <div class="heart-scanner">
+                <div class="heart-rate" id="heartRate">72 BPM</div>
+            </div>
+            <p class="scene-text">Compatibility scan: <span id="compatibility">0%</span></p>
+            <div style="width: 80%; max-width: 400px; height: 20px; background: #333; border-radius: 10px; margin: 20px auto; overflow: hidden;">
+                <div id="compatibilityBar" style="width: 0%; height: 100%; background: linear-gradient(90deg, var(--batman-yellow), var(--romantic-red)); transition: width 0.5s;"></div>
+            </div>
+            <button class="begin-btn" onclick="nextScene(4)">VIEW MEMORIES →</button>
+        </div>
+        
+        <!-- Scene 4: Memory Gallery -->
+        <div id="scene4" class="scene" style="display: none; background: linear-gradient(rgba(0,0,0,0.9), rgba(0,0,0,0.9)), url('https://images.unsplash.com/photo-1519681393784-d120267933ba?q=80&w=1000'); background-size: cover;">
+            <h1 class="scene-title">MEMORY ARCHIVES</h1>
+            <div class="memory-grid">
+                <div class="memory-card">
+                    <h3>YOUR SMILE</h3>
+                    <p>The way you light up a room, even in Gotham's darkest corners.</p>
+                </div>
+                <div class="memory-card">
+                    <h3>YOUR STRENGTH</h3>
+                    <p>Not just physical, but the resilience in your spirit.</p>
+                </div>
+                <div class="memory-card">
+                    <h3>YOUR MYSTERY</h3>
+                    <p>Layers I'm still discovering, each more fascinating than the last.</p>
+                </div>
+                <div class="memory-card">
+                    <h3>OUR CONNECTION</h3>
+                    <p>That unspoken understanding, the perfect sync of our souls.</p>
+                </div>
+            </div>
+            <button class="begin-btn" onclick="nextScene(5)">FINAL ANALYSIS →</button>
+        </div>
+        
+        <!-- Scene 5: The Question -->
+        <div id="scene5" class="scene" style="display: none; background: linear-gradient(45deg, #000, #2a0044);">
+            <h1 class="scene-title">FINAL VERDICT</h1>
+            <p class="scene-text">After analyzing all data, scanning every memory, and testing every compatibility metric...</p>
+            <h2 class="final-question">WILL YOU BE MY CATWOMAN?</h2>
+            <div class="choice-buttons">
+                <button class="choice-btn yes-btn" onclick="sayYes()">YES ❤️</button>
+                <button class="choice-btn no-btn" id="noBtn">NO 🚫</button>
+            </div>
+        </div>
+        
+        <!-- Scene 6: Finale -->
+        <div id="scene6" class="finale" style="display: none; background: #000;">
+            <h1 class="legend-title">A LEGEND IS BORN</h1>
+            <div class="duo-container">
+                <div class="character batman">
+                    <div class="character-icon">🦇</div>
+                    <h3>BATMAN</h3>
+                    <p>The Dark Knight</p>
+                </div>
+                <div style="font-size: 3rem; color: var(--romantic-red);">+</div>
+                <div class="character catwoman">
+                    <div class="character-icon">😼</div>
+                    <h3>CATWOMAN</h3>
+                    <p>Queen of Shadows</p>
+                </div>
+                <div style="font-size: 3rem; color: var(--batman-yellow);">=</div>
+                <div style="text-align: center;">
+                    <div class="character-icon">👑</div>
+                    <h3>LEGEND</h3>
+                    <p>Gotham's Ultimate Duo</p>
+                </div>
+            </div>
+            <p class="scene-text" style="max-width: 600px; margin: 40px auto;">
+                From this moment forward, we write our own story. Partners in everything. Gotham will never forget this love story.
+            </p>
+            <div style="font-size: 2rem; color: var(--batman-yellow); margin-top: 40px; border-top: 2px solid var(--batman-yellow); padding-top: 20px;">
+                Forever Yours,<br>Your Batman 🦇❤️
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // DOM Elements
+        const cinematicOpening = document.getElementById('cinematicOpening');
+        const beginBtn = document.getElementById('beginBtn');
+        const mainExperience = document.getElementById('mainExperience');
+        const terminal = document.getElementById('terminal');
+        const heartRate = document.getElementById('heartRate');
+        const compatibility = document.getElementById('compatibility');
+        const compatibilityBar = document.getElementById('compatibilityBar');
+        const noBtn = document.getElementById('noBtn');
+        const scenes = document.querySelectorAll('.scene, .finale');
+        
+        // Variables
+        let currentScene = 1;
+        let heartRateInterval;
+        let compatibilityInterval;
+        
+        // Start the experience
+        beginBtn.addEventListener('click', () => {
+            // Fade out cinematic opening
+            cinematicOpening.style.opacity = '0';
+            cinematicOpening.style.transition = 'opacity 1s';
+            
+            setTimeout(() => {
+                cinematicOpening.style.display = 'none';
+                mainExperience.style.display = 'block';
+                
+                // Start scene 1
+                document.getElementById('scene1').style.display = 'flex';
+                
+                // Add some initial effects
+                createFallingBats();
+            }, 1000);
+        });
+        
+        // Scene navigation
+        function nextScene(sceneNumber) {
+            // Hide all scenes
+            scenes.forEach(scene => {
+                scene.style.display = 'none';
+            });
+            
+            // Show the requested scene
+            document.getElementById(`scene${sceneNumber}`).style.display = 'flex';
+            currentScene = sceneNumber;
+            
+            // Initialize scene-specific effects
+            initializeScene(sceneNumber);
+        }
+        
+        // Initialize scene effects
+        function initializeScene(sceneNumber) {
+            switch(sceneNumber) {
+                case 2:
+                    startBatcomputerAnalysis();
+                    break;
+                case 3:
+                    startHeartScan();
+                    break;
+                case 5:
+                    setupNoButton();
+                    break;
+                case 6:
+                    startCelebration();
+                    break;
+            }
+        }
+        
+        // Batcomputer analysis effect
+        function startBatcomputerAnalysis() {
+            const messages = [
+                "> Loading compatibility matrix...",
+                "> Subject: PERFECT MATCH",
+                "> Intellectual sync: 98.7%",
+                "> Emotional resonance: 99.2%",
+                "> Values alignment: 100%",
+                "> Chemistry level: MAXIMUM",
+                "> Calculating final score...",
+                "> RESULT: 99.9% COMPATIBILITY",
+                "> Conclusion: PROCEED WITH PROPOSAL",
+                "> Preparing heart rhythm scan..."
+            ];
+            
+            terminal.innerHTML = '';
+            let i = 0;
+            
+            function typeMessage() {
+                if (i < messages.length) {
+                    terminal.innerHTML += messages[i] + '<br>';
+                    terminal.scrollTop = terminal.scrollHeight;
+                    i++;
+                    setTimeout(typeMessage, 500);
+                }
+            }
+            
+            setTimeout(typeMessage, 1000);
+        }
+        
+        // Heart scan animation
+        function startHeartScan() {
+            let bpm = 72;
+            let comp = 0;
+            
+            // Clear any existing intervals
+            if (heartRateInterval) clearInterval(heartRateInterval);
+            if (compatibilityInterval) clearInterval(compatibilityInterval);
+            
+            // Heart rate animation
+            heartRateInterval = setInterval(() => {
+                bpm = 70 + Math.floor(Math.random() * 30);
+                heartRate.textContent = `${bpm} BPM`;
+                heartRate.style.color = bpm > 90 ? '#FF0000' : '#00FF00';
+            }, 300);
+            
+            // Compatibility animation
+            compatibilityInterval = setInterval(() => {
+                comp += 1;
+                compatibility.textContent = `${comp}%`;
+                compatibilityBar.style.width = `${comp}%`;
+                
+                if (comp >= 99) {
+                    clearInterval(compatibilityInterval);
+                    clearInterval(heartRateInterval);
+                    compatibility.textContent = '99.9%';
+                    compatibilityBar.style.width = '99.9%';
+                    compatibility.style.color = '#00FF00';
+                    compatibility.style.fontWeight = 'bold';
+                }
+            }, 30);
+        }
+        
+        // Setup No button behavior
+        function setupNoButton() {
+            noBtn.addEventListener('mouseover', () => {
+                // Move button randomly
+                const maxX = window.innerWidth - noBtn.offsetWidth - 40;
+                const maxY = window.innerHeight - noBtn.offsetHeight - 40;
+                
+                noBtn.style.position = 'fixed';
+                noBtn.style.left = Math.random() * maxX + 'px';
+                noBtn.style.top = Math.random() * maxY + 'px';
+            });
+            
+            noBtn.addEventListener('click', () => {
+                alert("The Batcomputer has recalculated... Batman never gives up on what's right. Try again tomorrow? 😉");
+                noBtn.style.position = '';
+                noBtn.style.left = '';
+                noBtn.style.top = '';
+            });
+        }
+        
+        // Yes button action
+        function sayYes() {
+            // Create celebration effects
+            createHearts();
+            createConfetti();
+            
+            // Move to finale after celebration
+            setTimeout(() => {
+                nextScene(6);
+            }, 2000);
+            
+            // Log success
+            console.log("%c🎉 SHE SAID YES! MISSION ACCOMPLISHED! 🎉", 
+                       "color: #00FF00; font-size: 24px; font-weight: bold;");
+        }
+        
+        // Celebration effects
+        function createHearts() {
+            const heartEmojis = ['❤️', '💖', '💕', '💗', '💓', '💞', '💘'];
+            
+            for (let i = 0; i < 30; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.style.position = 'fixed';
+                    heart.style.fontSize = (Math.random() * 30 + 20) + 'px';
+                    heart.style.left = Math.random() * 100 + 'vw';
+                    heart.style.top = '100vh';
+                    heart.style.zIndex = '9999';
+                    heart.style.opacity = '0.9';
+                    heart.textContent = heartEmojis[Math.floor(Math.random() * heartEmojis.length)];
+                    document.body.appendChild(heart);
+                    
+                    // Animate heart floating up
+                    const duration = 2000 + Math.random() * 2000;
+                    heart.animate([
+                        { transform: 'translateY(0) scale(1)', opacity: 1 },
+                        { transform: `translateY(-${window.innerHeight + 100}px) scale(1.5)`, opacity: 0 }
+                    ], {
+                        duration: duration,
+                        easing: 'cubic-bezier(0.1, 0.7, 0.6, 1)'
+                    });
+                    
+                    // Remove after animation
+                    setTimeout(() => {
+                        heart.remove();
+                    }, duration);
+                }, i * 100);
+            }
+        }
+        
+        function createConfetti() {
+            const colors = ['#FF0000', '#FF69B4', '#FFD700', '#00FF00', '#00FFFF', '#9B30FF'];
+            
+            for (let i = 0; i < 50; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.style.position = 'fixed';
+                    confetti.style.width = '10px';
+                    confetti.style.height = '10px';
+                    confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                    confetti.style.left = Math.random() * 100 + 'vw';
+                    confetti.style.top = '-20px';
+                    confetti.style.borderRadius = '50%';
+                    confetti.style.zIndex = '9998';
+                    document.body.appendChild(confetti);
+                    
+                    // Animate falling
+                    const duration = 2000 + Math.random() * 2000;
+                    confetti.animate([
+                        { transform: 'translateY(0) rotate(0deg)', opacity: 1 },
+                        { transform: `translateY(${window.innerHeight + 100}px) rotate(${Math.random() * 720}deg)`, opacity: 0 }
+                    ], {
+                        duration: duration,
+                        easing: 'cubic-bezier(0.1, 0.7, 0.6, 1)'
+                    });
+                    
+                    setTimeout(() => {
+                        confetti.remove();
+                    }, duration);
+                }, i * 50);
+            }
+        }
+        
+        function startCelebration() {
+            // Start continuous celebration
+            setInterval(() => {
+                if (Math.random() > 0.7) createConfetti();
+                if (Math.random() > 0.8) createHearts();
+            }, 1000);
+            
+            // Initial burst
+            for (let i = 0; i < 5; i++) {
+                setTimeout(() => {
+                    createConfetti();
+                    createHearts();
+                }, i * 200);
+            }
+        }
+        
+        // Create falling bats animation
+        function createFallingBats() {
+            for (let i = 0; i < 20; i++) {
+                setTimeout(() => {
+                    const bat = document.createElement('div');
+                    bat.textContent = '🦇';
+                    bat.style.position = 'fixed';
+                    bat.style.fontSize = '20px';
+                    bat.style.left = Math.random() * 100 + 'vw';
+                    bat.style.top = '-50px';
+                    bat.style.zIndex = '9997';
+                    bat.style.opacity = '0.7';
+                    document.body.appendChild(bat);
+                    
+                    // Animate falling
+                    const duration = 3000 + Math.random() * 2000;
+                    bat.animate([
+                        { transform: 'translateY(0) rotate(0deg)', opacity: 0.7 },
+                        { transform: `translateY(${window.innerHeight + 100}px) rotate(${Math.random() * 360}deg)`, opacity: 0 }
+                    ], {
+                        duration: duration,
+                        easing: 'linear'
+                    });
+                    
+                    setTimeout(() => {
+                        bat.remove();
+                    }, duration);
+                }, i * 300);
+            }
+            
+            // Continue creating bats occasionally
+            setInterval(createFallingBats, 10000);
+        }
+        
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' && currentScene < 6) {
+                nextScene(currentScene + 1);
+            } else if (e.key === 'ArrowLeft' && currentScene > 1) {
+                nextScene(currentScene - 1);
+            }
+        });
+        
+        // Initialize with some bats
+        window.addEventListener('load', () => {
+            createFallingBats();
+            console.log("%c🦇 Welcome to Gotham Hearts! 🦇\n\nPro Tip: Play some romantic Batman music in the background!", 
+                       "color: #FFD700; font-size: 16px; font-weight: bold;");
+        });
+    </script>
+</body>
+</html>
